@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUNDWAVE — Liked Songs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Outfit', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              obsidian: {
+                950: '#06090f',
+                900: '#0b101b',
+                850: '#0f1624',
+                800: '#151e30',
+              },
+              wave: {
+                300: '#7dd3fc',
+                400: '#38bdf8',
+                500: '#0ea5e9',
+                600: '#0284c7',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html, body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background-color: #06090f;
+        color: #f8fafc;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #06090f; }
+      ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+      ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+      .glass-topbar {
+        background: rgba(6, 9, 15, 0.78);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .glass-player {
+        background: rgba(11, 16, 27, 0.88);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+      }
+      .card-surface {
+        background: linear-gradient(180deg, rgba(21, 30, 48, 0.72) 0%, rgba(11, 16, 27, 0.92) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .nav-item { transition: all 0.2s ease; }
+      .nav-item.active {
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0.03) 100%);
+        color: #f8fafc;
+        border-color: rgba(56, 189, 248, 0.25);
+      }
+      .nav-item.active .nav-icon { color: #38bdf8; }
+    </style>
+  </head>
+  <body class="bg-obsidian-950 text-slate-50 min-h-[1024px] pb-24 selection:bg-wave-500/30 selection:text-white" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Sidebar -->
+      <aside class="hidden md:flex flex-col justify-between w-60 fixed inset-y-0 left-0 bg-obsidian-900/95 border-r border-white/[0.07] px-4 py-6 z-30 pb-28">
+        <div>
+          <div class="flex items-center gap-3 px-2.5 mb-8">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-wave-400 to-blue-600 flex items-center justify-center shadow-lg shadow-wave-500/25">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h2l2-5 3 10 3-14 3 12 2-3h5"></path>
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-lg tracking-wider text-white">
+              SOUND<span class="text-wave-400">WAVE</span>
+            </span>
+          </div>
+
+          <div class="mb-7">
+            <p class="px-3 mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">Discover</p>
+            <nav class="space-y-1">
+              <button data-nav="Home" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent text-left">
+                <svg class="nav-icon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Home</span>
+              </button>
+              <button data-nav="Search" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent text-left">
+                <svg class="nav-icon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <span>Search</span>
+              </button>
+              <button data-nav="Explore" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent text-left">
+                <svg class="nav-icon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                <span>Explore</span>
+              </button>
+              <button data-nav="Analytics" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent text-left">
+                <svg class="nav-icon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+                <span>Analytics</span>
+              </button>
+            </nav>
+          </div>
+
+          <div>
+            <p class="px-3 mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">Your Library</p>
+            <nav class="space-y-1">
+              <button data-nav="Liked Songs" class="nav-item active w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent text-left">
+                <span class="flex items-center gap-3">
+                  <svg class="nav-icon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                  <span>Liked Songs</span>
+                </span>
+                <span id="likedBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-wave-500/20 text-wave-300">4</span>
+              </button>
+              <button data-nav="Playlists" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent text-left">
+                <svg class="nav-icon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V6"></path><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"></path><path d="M12 12H3"></path><path d="M16 6H3"></path><path d="M12 18H3"></path></svg>
+                <span>Playlists</span>
+              </button>
+              <button data-nav="Recently Played" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent text-left">
+                <svg class="nav-icon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Recently Played</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-gradient-to-br from-obsidian-800/90 to-obsidian-900 border border-white/[0.07] p-4">
+          <div class="flex items-center gap-2 text-wave-400 mb-2">
+            <span class="w-2 h-2 rounded-full bg-wave-400 shadow-[0_0_10px_#38bdf8]"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider">Hi-Res Audio</span>
+          </div>
+          <p class="font-display font-bold text-sm text-white leading-snug">Your Sound. Your World.</p>
+          <p class="text-xs text-slate-400 mt-1">Made for music lovers.</p>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="flex-1 md:ml-60 flex flex-col min-w-0 pb-8">
+        <!-- Sticky Topbar -->
+        <header class="glass-topbar sticky top-0 z-20 border-b border-white/[0.06] px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4 flex-1 max-w-xl">
+            <div class="hidden sm:flex items-center gap-1.5">
+              <button type="button" aria-label="Back" class="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] flex items-center justify-center text-slate-300 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+              </button>
+              <button type="button" aria-label="Forward" class="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] flex items-center justify-center text-slate-300 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+              </button>
+            </div>
+
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              <input id="searchInput" type="text" placeholder="Search in Liked Songs..." class="w-full h-10 pl-10 pr-16 rounded-lg bg-white/[0.05] hover:bg-white/[0.07] focus:bg-obsidian-850 border border-white/[0.08] focus:border-wave-400/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-wave-400 text-sm text-white placeholder:text-slate-400 transition">
+              <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-medium text-slate-400 bg-white/[0.06] border border-white/[0.08] rounded absolute right-2.5 top-1/2 -translate-y-1/2">⌘K</kbd>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-xs font-medium text-slate-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+              <span>Guest Mode</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="px-6 lg:px-10 pt-8 space-y-8 max-w-7xl w-full mx-auto">
+          <!-- Liked Songs Hero Header -->
+          <section class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-blue-950/70 via-obsidian-900 to-obsidian-950 border border-white/[0.08] p-7 sm:p-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-br from-wave-400 via-blue-500 to-indigo-600 flex items-center justify-center shadow-[0_16px_48px_rgba(14,165,233,0.35)] shrink-0">
+                <svg class="w-14 h-14 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-wave-400">Your Collection</p>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white mt-1">
+                  Liked Songs
+                </h1>
+                <p id="collectionMeta" class="text-sm text-slate-300 mt-2">
+                  Guest Listener · 4 songs, 15 min 13 sec
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button id="playAllBtn" type="button" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-wave-600 to-blue-700 hover:from-wave-500 hover:to-blue-600 text-white text-sm font-semibold shadow-lg shadow-wave-500/25 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                <span>Play All</span>
+              </button>
+              <button id="shuffleAllBtn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-white text-sm font-medium transition">
+                <svg class="w-4 h-4 text-wave-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"></path><path d="m18 2 4 4-4 4"></path><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"></path><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"></path><path d="m18 14 4 4-4 4"></path></svg>
+                <span>Shuffle</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Liked Tracks Table -->
+          <section class="card-surface rounded-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Saved Tracks</span>
+              <div class="inline-flex items-center gap-1.5">
+                <button data-sort="recent" type="button" class="sort-btn px-3 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white transition">Recently Added</button>
+                <button data-sort="title" type="button" class="sort-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Title</button>
+                <button data-sort="artist" type="button" class="sort-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Artist</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-white/[0.06] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="py-3.5 pl-6 pr-3 w-12">#</th>
+                    <th class="py-3.5 px-3">Title</th>
+                    <th class="py-3.5 px-3">Category</th>
+                    <th class="py-3.5 px-3">Added</th>
+                    <th class="py-3.5 px-3">Duration</th>
+                    <th class="py-3.5 pl-3 pr-6 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="likedTableBody" class="divide-y divide-white/[0.05] text-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Docked Glass Music Player -->
+    <footer class="glass-player fixed bottom-0 left-0 md:left-60 right-0 z-40 border-t border-white/[0.08] px-4 sm:px-7 py-3">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 w-[42%] sm:w-[30%] min-w-0">
+          <div id="miniArt" class="w-12 h-12 rounded-xl bg-obsidian-800 border border-white/[0.08] flex items-center justify-center text-wave-400 shrink-0 overflow-hidden shadow-md">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Blinding Lights" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0">
+            <p id="nowTitle" class="text-sm font-semibold text-white truncate">Blinding Lights</p>
+            <p id="nowArtist" class="text-xs text-slate-400 truncate mt-0.5">The Weeknd</p>
+          </div>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="flex-1 max-w-md flex flex-col items-center">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] shadow-inner">
+            <button type="button" aria-label="Shuffle" class="hidden sm:inline-flex w-8 h-8 rounded-full items-center justify-center text-slate-400 hover:text-wave-400 hover:bg-white/[0.06] transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"></path><path d="m18 2 4 4-4 4"></path><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"></path><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"></path><path d="m18 14 4 4-4 4"></path></svg>
+            </button>
+            <button id="prevBtn" type="button" aria-label="Previous song" class="w-9 h-9 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] hover:border-wave-400/40 text-slate-200 hover:text-white flex items-center justify-center transition active:scale-95">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line></svg>
+            </button>
+            <button id="mainPlayBtn" type="button" aria-label="Play" class="w-11 h-11 rounded-full bg-gradient-to-br from-wave-300 via-wave-400 to-blue-600 hover:from-wave-300 hover:to-blue-500 text-white flex items-center justify-center ring-4 ring-wave-400/20 hover:ring-wave-400/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_0_24px_rgba(56,189,248,0.5)] transition transform hover:scale-105 active:scale-95">
+              <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+            </button>
+            <button id="nextBtn" type="button" aria-label="Next song" class="w-9 h-9 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] hover:border-wave-400/40 text-slate-200 hover:text-white flex items-center justify-center transition active:scale-95">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line></svg>
+            </button>
+            <button type="button" aria-label="Repeat" class="hidden sm:inline-flex w-8 h-8 rounded-full items-center justify-center text-slate-400 hover:text-wave-400 hover:bg-white/[0.06] transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>
+            </button>
+          </div>
+
+          <div class="w-full flex items-center gap-2.5 mt-1.5 text-[11px] text-slate-400 font-medium tabular-nums">
+            <span id="timeStart">1:14</span>
+            <div class="flex-1 h-1.5 rounded-full bg-white/[0.1] overflow-hidden">
+              <div id="progressFill" class="h-full w-[38%] rounded-full bg-gradient-to-r from-wave-500 to-wave-400 transition-all duration-300"></div>
+            </div>
+            <span id="timeEnd">3:20</span>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center justify-end gap-3 w-[25%] text-slate-400">
+          <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <div class="w-24 h-1.5 rounded-full bg-white/[0.1] overflow-hidden">
+            <div class="h-full w-2/3 rounded-full bg-wave-400"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      let tracks = [
+        { title: 'Blinding Lights', artist: 'The Weeknd', image: 'photo-1470225620780-dba8ba36b745', category: 'Electronic', added: '2 days ago', duration: '3:20' },
+        { title: 'Starboy', artist: 'The Weeknd', image: 'photo-1519608487953-e999c86e7455', category: 'Pop', added: '5 days ago', duration: '3:50' },
+        { title: 'Night Changes', artist: 'One Direction', image: 'photo-1470252649378-9c29740c9fa8', category: 'Chill', added: '1 week ago', duration: '3:46' },
+        { title: 'After Dark', artist: 'Mr.Kitty', image: 'photo-1519608487953-e999c86e7455', category: 'Dark Wave', added: '2 weeks ago', duration: '4:17' }
+      ];
+
+      const imageUrl = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=300&q=80`;
+      let selected = tracks[0];
+      let isPlaying = false;
+      let query = '';
+      let sortBy = 'recent';
+
+      const tbody = document.getElementById('likedTableBody');
+      const likedBadge = document.getElementById('likedBadge');
+      const collectionMeta = document.getElementById('collectionMeta');
+      const mainPlayBtn = document.getElementById('mainPlayBtn');
+      const miniArt = document.getElementById('miniArt');
+      const nowTitle = document.getElementById('nowTitle');
+      const nowArtist = document.getElementById('nowArtist');
+      const timeEnd = document.getElementById('timeEnd');
+
+      function renderList() {
+        let list = tracks.filter((t) => `${t.title} ${t.artist}`.toLowerCase().includes(query.toLowerCase()));
+        if (sortBy === 'title') list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+        if (sortBy === 'artist') list = [...list].sort((a, b) => a.artist.localeCompare(b.artist));
+
+        likedBadge.textContent = tracks.length;
+        collectionMeta.textContent = `Guest Listener · ${tracks.length} songs`;
+
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-sm text-slate-400">No liked songs match your search.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = list
+          .map((t, idx) => `
+            <tr class="hover:bg-white/[0.03] transition group">
+              <td class="py-3.5 pl-6 pr-3 text-xs font-semibold text-slate-400">0${idx + 1}</td>
+              <td class="py-3.5 px-3">
+                <div class="flex items-center gap-3">
+                  <img src="${imageUrl(t.image)}" alt="${t.title}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+                  <div class="min-w-0">
+                    <p class="font-display font-semibold text-sm text-white truncate">${t.title}</p>
+                    <p class="text-xs text-slate-400 truncate">${t.artist}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3.5 px-3">
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-wave-500/10 text-wave-400 border border-wave-400/20">${t.category}</span>
+              </td>
+              <td class="py-3.5 px-3 text-xs text-slate-400">${t.added}</td>
+              <td class="py-3.5 px-3 text-xs text-slate-300 tabular-nums">${t.duration}</td>
+              <td class="py-3.5 pl-3 pr-6 text-right">
+                <div class="inline-flex items-center gap-2">
+                  <button data-unlike="${t.title}" type="button" aria-label="Remove from liked" class="p-1.5 rounded-lg text-wave-400 hover:bg-white/[0.06] transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  </button>
+                  <button data-play="${t.title}" type="button" class="px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-blue-600 text-xs font-semibold text-white transition">Play</button>
+                </div>
+              </td>
+            </tr>
+          `)
+          .join('');
+      }
+
+      function updatePlayer() {
+        if (!selected) return;
+        miniArt.innerHTML = `<img src="${imageUrl(selected.image)}" alt="${selected.title}" class="w-full h-full object-cover" />`;
+        nowTitle.textContent = selected.title;
+        nowArtist.textContent = selected.artist;
+        timeEnd.textContent = selected.duration;
+        mainPlayBtn.innerHTML = isPlaying
+          ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`
+          : `<svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
+      }
+
+      tbody.addEventListener('click', (e) => {
+        const playBtn = e.target.closest('[data-play]');
+        if (playBtn) {
+          const found = tracks.find((t) => t.title === playBtn.dataset.play);
+          if (found) {
+            selected = found;
+            isPlaying = true;
+            updatePlayer();
+          }
+          return;
+        }
+        const unlikeBtn = e.target.closest('[data-unlike]');
+        if (unlikeBtn) {
+          tracks = tracks.filter((t) => t.title !== unlikeBtn.dataset.unlike);
+          renderList();
+        }
+      });
+
+      document.querySelectorAll('.sort-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sortBy = btn.dataset.sort;
+          document.querySelectorAll('.sort-btn').forEach((b) => {
+            const active = b.dataset.sort === sortBy;
+            b.classList.toggle('bg-blue-600', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-slate-400', !active);
+          });
+          renderList();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        query = e.target.value;
+        renderList();
+      });
+
+      document.getElementById('playAllBtn').addEventListener('click', () => {
+        if (tracks.length > 0) {
+          selected = tracks[0];
+          isPlaying = true;
+          updatePlayer();
+        }
+      });
+
+      document.getElementById('shuffleAllBtn').addEventListener('click', () => {
+        if (tracks.length > 0) {
+          selected = tracks[Math.floor(Math.random() * tracks.length)];
+          isPlaying = true;
+          updatePlayer();
+        }
+      });
+
+      mainPlayBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        updatePlayer();
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (tracks.length === 0) return;
+        const idx = tracks.findIndex((t) => t.title === selected?.title);
+        selected = tracks[(idx + 1) % tracks.length];
+        isPlaying = true;
+        updatePlayer();
+      });
+
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (tracks.length === 0) return;
+        const idx = tracks.findIndex((t) => t.title === selected?.title);
+        selected = tracks[idx <= 0 ? tracks.length - 1 : idx - 1];
+        isPlaying = true;
+        updatePlayer();
+      });
+
+      renderList();
+      updatePlayer();
+    </script>
+  
+
+
+<!-- SoundWave screen navigation -->
+<script>
+const soundWaveRoutes = {
+    "Home": "soundwave_premium_redesign/code.html",
+    "Search": "soundwave_explore/code.html",
+    "Explore": "soundwave_explore/code.html",
+    "Analytics": "soundwave_analytics_dashboard/code.html",
+    "Liked Songs": "soundwave_liked_songs/code.html",
+    "Playlists": "soundwave_playlists/code.html",
+    "Recently Played": "soundwave_recently_played/code.html",
+    "Now Playing": "soundwave_now_playing_queue/code.html",
+    "Queue": "soundwave_now_playing_queue/code.html",
+    "Premium": "soundwave_premium_redesign/code.html"
+};
+
+document.addEventListener("click", function(event) {
+    const button = event.target.closest("[data-nav]");
+    if (!button) return;
+
+    const destination = soundWaveRoutes[button.getAttribute("data-nav")];
+    if (destination) {
+        event.preventDefault();
+        window.location.href = new URL("/" + destination, window.location.origin).href;
+    }
+}, true);
+</script>
+
+</body></html>
